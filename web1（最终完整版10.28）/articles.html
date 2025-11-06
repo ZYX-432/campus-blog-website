@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园博客 - 文章列表</title>
+    <!-- 引入外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#EC4899',
+                        neutral: {
+                            100: '#F3F4F6',
+                            200: '#E5E7EB',
+                            800: '#1F2937',
+                            900: '#111827'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .article-item-hover {
+                @apply transition-all duration-200 hover:bg-neutral-50;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 font-sans text-neutral-800">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 bg-white shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2">
+                <i class="fa fa-book text-primary text-2xl"></i>
+                <span class="text-xl font-bold text-primary">campus blog</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="font-medium text-neutral-800 hover:text-primary transition-colors py-1">home page</a>
+                <a href="articles.html" class="font-medium text-primary border-b-2 border-primary py-1">List of articles</a>
+                <a href="about.html" class="font-medium text-neutral-800 hover:text-primary transition-colors py-1">About Us</a>
+                <a href="contact.html" class="font-medium text-neutral-800 hover:text-primary transition-colors py-1">contact us</a>
+            </nav>
+            
+            <button id="menuBtn" class="md:hidden text-neutral-800 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="index.html" class="py-2 font-medium text-neutral-800 hover:text-primary transition-colors">home page</a>
+                <a href="articles.html" class="py-2 font-medium text-primary">List of articles</a>
+                <a href="about.html" class="py-2 font-medium text-neutral-800 hover:text-primary transition-colors">About Us</a>
+                <a href="contact.html" class="py-2 font-medium text-neutral-800 hover:text-primary transition-colors">contact us</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- 左侧文章列表 -->
+                <div class="md:w-2/3">
+                    <h1 class="text-2xl md:text-3xl font-bold mb-8">Latest article</h1>
+                    
+                    <!-- 搜索框 -->
+                    <div class="mb-8">
+                        <div class="relative">
+                            <input type="text" placeholder="搜索文章..." class="w-full pl-10 pr-4 py-3 rounded-lg border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                            <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- 文章列表 -->
+                    <div class="space-y-6">
+                        <!-- 文章项1 -->
+                        <article class="bg-white rounded-xl overflow-hidden shadow-sm p-6 article-item-hover">
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <img src="https://picsum.photos/seed/article1/300/200" alt="文章缩略图" class="md:w-1/3 h-40 object-cover rounded-lg">
+                                <div class="md:w-2/3">
+                                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                                        <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs">study notes</span>
+                                        <span class="mx-3">•</span>
+                                        <span><i class="fa fa-calendar-o mr-1"></i> 2023-09-15</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-2 hover:text-primary transition-colors">
+                                        <a href="#">5 Secrets for Efficient Learning in the Library</a>
+                                    </h3>
+                                    <p class="text-gray-600 mb-4 line-clamp-2">Share my experience of studying in the library, including how to quickly enter the study mode, enhance concentration, and how to reasonably plan study time...</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <img src="https://picsum.photos/seed/user1/100/100" alt="作者头像" class="w-7 h-7 rounded-full mr-2">
+                                            <span class="text-sm font-medium">Xiaoming Lin</span>
+                                        </div>
+                                        <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                            <span><i class="fa fa-eye mr-1"></i> 328</span>
+                                            <span><i class="fa fa-comment-o mr-1"></i> 24</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <!-- 文章项2 -->
+                        <article class="bg-white rounded-xl overflow-hidden shadow-sm p-6 article-item-hover">
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <img src="https://picsum.photos/seed/article2/300/200" alt="文章缩略图" class="md:w-1/3 h-40 object-cover rounded-lg">
+                                <div class="md:w-2/3">
+                                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                                        <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs">club activity</span>
+                                        <span class="mx-3">•</span>
+                                        <span><i class="fa fa-calendar-o mr-1"></i> 2025-09-10</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-2 hover:text-primary transition-colors">
+                                        <a href="#">Join these clubs and make your college life more exciting.</a>
+                                    </h3>
+                                    <p class="text-gray-600 mb-4 line-clamp-2">University clubs are excellent places to enhance your skills and make friends. This article recommends several high-quality clubs of different types, as well as tips for joining clubs...</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <img src="https://picsum.photos/seed/user2/100/100" alt="作者头像" class="w-7 h-7 rounded-full mr-2">
+                                            <span class="text-sm font-medium"> Yuqing Zhang</span>
+                                        </div>
+                                        <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                            <span><i class="fa fa-eye mr-1"></i> 256</span>
+                                            <span><i class="fa fa-comment-o mr-1"></i> 18</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <!-- 文章项3 -->
+                        <article class="bg-white rounded-xl overflow-hidden shadow-sm p-6 article-item-hover">
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <img src="https://picsum.photos/seed/article3/300/200" alt="文章缩略图" class="md:w-1/3 h-40 object-cover rounded-lg">
+                                <div class="md:w-2/3">
+                                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                                        <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs">Campus Delicacies</span>
+                                        <span class="mx-3">•</span>
+                                        <span><i class="fa fa-calendar-o mr-1"></i> 2025-09-05</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-2 hover:text-primary transition-colors">
+                                        <a href="#">Secret Menu Revealed in Campus Cafeteria</a>
+                                    </h3>
+                                    <p class="text-gray-600 mb-4 line-clamp-2">Stop just eating the regular dishes! I have compiled the hidden menus and the best ways to enjoy them from all the cafeterias on campus. They are both delicious and cost-effective. Let's take a look together...</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <img src="https://picsum.photos/seed/user3/100/100" alt="作者头像" class="w-7 h-7 rounded-full mr-2">
+                                            <span class="text-sm font-medium">Dali Wang</span>
+                                        </div>
+                                        <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                            <span><i class="fa fa-eye mr-1"></i> 412</span>
+                                            <span><i class="fa fa-comment-o mr-1"></i> 36</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <!-- 文章项4 -->
+                        <article class="bg-white rounded-xl overflow-hidden shadow-sm p-6 article-item-hover">
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <img src="https://picsum.photos/seed/article4/300/200" alt="文章缩略图" class="md:w-1/3 h-40 object-cover rounded-lg">
+                                <div class="md:w-2/3">
+                                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                                        <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs">social practice</span>
+                                        <span class="mx-3">•</span>
+                                        <span><i class="fa fa-calendar-o mr-1"></i> 2025-08-28</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-2 hover:text-primary transition-colors">
+                                        <a href="#">Summer Internship Experience Sharing: How to Find the Ideal Internship</a>
+                                    </h3>
+                                    <p class="text-gray-600 mb-4 line-clamp-2">I'd like to share my experience in seeking a summer internship, covering aspects such as resume creation, interview skills, and internship selection. I hope this can be helpful to everyone...</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <img src="https://picsum.photos/seed/user4/100/100" alt="作者头像" class="w-7 h-7 rounded-full mr-2">
+                                            <span class="text-sm font-medium">Siyuan Chen</span>
+                                        </div>
+                                        <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                            <span><i class="fa fa-eye mr-1"></i> 529</span>
+                                            <span><i class="fa fa-comment-o mr-1"></i> 42</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    
+                    <!-- 分页 -->
+                    <div class="mt-10 flex justify-center">
+                        <nav class="inline-flex rounded-md shadow-sm">
+                            <a href="#" class="px-3 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+                            <a href="#" class="px-3 py-2 border-t border-b border-gray-300 bg-primary text-sm font-medium text-white">1</a>
+                            <a href="#" class="px-3 py-2 border-t border-b border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">2</a>
+                            <a href="#" class="px-3 py-2 border-t border-b border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">3</a>
+                            <span class="px-3 py-2 border-t border-b border-gray-300 bg-white text-sm text-gray-700">...</span>
+                            <a href="#" class="px-3 py-2 border-t border-b border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">8</a>
+                            <a href="#" class="px-3 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+                
+                <!-- 右侧边栏 -->
+                <div class="md:w-1/3">
+                    <!-- 作者信息 -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                        <div class="text-center mb-4">
+                            <img src="https://picsum.photos/seed/author/200/200" alt="博主头像" class="w-24 h-24 rounded-full mx-auto object-cover border-4 border-primary/20">
+                            <h3 class="text-xl font-bold mt-3">Campus Blog Team</h3>
+                            <p class="text-gray-500 text-sm">Share the little joys and sorrows of campus life</p>
+                        </div>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="fa fa-weibo"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="fa fa-wechat"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="fa fa-instagram"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="fa fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- 分类列表 -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                        <h3 class="text-lg font-bold mb-4 flex items-center">
+                            <i class="fa fa-folder-open text-primary mr-2"></i> Article Classification
+                        </h3>
+                        <ul class="space-y-2">
+                            <li>
+                                <a href="#" class="flex justify-between items-center py-2 border-b border-gray-100 hover:text-primary transition-colors">
+                                    <span>study notes</span>
+                                    <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full">24</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="flex justify-between items-center py-2 border-b border-gray-100 hover:text-primary transition-colors">
+                                    <span>club activity</span>
+                                    <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full">18</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="flex justify-between items-center py-2 border-b border-gray-100 hover:text-primary transition-colors">
+                                    <span>Campus Delicacies</span>
+                                    <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full">15</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="flex justify-between items-center py-2 border-b border-gray-100 hover:text-primary transition-colors">
+                                    <span>social practice</span>
+                                    <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full">21</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="flex justify-between items-center py-2 hover:text-primary transition-colors">
+                                    <span>Campus News</span>
+                                    <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full">32</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 热门文章 -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-bold mb-4 flex items-center">
+                            <i class="fa fa-fire text-primary mr-2"></i> Popular Article
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex gap-3">
+                                <img src="https://picsum.photos/seed/hot1/100/100" alt="Popular Article" class="w-20 h-20 object-cover rounded-lg flex-shrink-0">
+                                <div>
+                                    <a href="#" class="text-sm font-medium hover:text-primary transition-colors line-clamp-2">How to plan your four years in university? This schedule will help you avoid unnecessary detours.</a>
+                                    <p class="text-xs text-gray-500 mt-1"><i class="fa fa-eye mr-1"></i> 642</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-3">
+                                <img src="https://picsum.photos/seed/hot2/100/100" alt="热门文章" class="w-20 h-20 object-cover rounded-lg flex-shrink-0">
+                                <div>
+                                    <a href="#" class="text-sm font-medium hover:text-primary transition-colors line-clamp-2">Effective methods for final exam review, enabling you to handle the exams with ease</a>
+                                    <p class="text-xs text-gray-500 mt-1"><i class="fa fa-eye mr-1"></i> 587</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-3">
+                                <img src="https://picsum.photos/seed/hot3/100/100" alt="热门文章" class="w-20 h-20 object-cover rounded-lg flex-shrink-0">
+                                <div>
+                                    <a href="#" class="text-sm font-medium hover:text-primary transition-colors line-clamp-2">The 5 most beautiful spots for photo-taking around the campus</a>
+                                    <p class="text-xs text-gray-500 mt-1"><i class="fa fa-eye mr-1"></i> 512</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-neutral-800 text-white pt-12 pb-6 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-book text-xl"></i>
+                        <span class="text-xl font-bold">campus blog</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">An online communication platform for students to share the little joys and sorrows of campus life.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-weibo"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-wechat"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">quick link</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">home page</a></li>
+                        <li><a href="articles.html" class="text-gray-400 hover:text-white transition-colors">Article List</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">contact us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Article Categories</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">study notes</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">club activity</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Campus Delicacies</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">social practice</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">contact us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">biuh</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">2465870353@qq.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">+86 10 8888 7777</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-6 text-center text-gray-500 text-sm">
+                <p>&copy; </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 滚动时导航栏样式变化
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'shadow');
+                header.classList.remove('py-3', 'shadow-sm');
+            } else {
+                header.classList.add('py-3', 'shadow-sm');
+                header.classList.remove('py-2', 'shadow');
+            }
+        });
+    </script>
+</body>
+</html>

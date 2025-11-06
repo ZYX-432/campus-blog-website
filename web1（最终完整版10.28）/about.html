@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园博客 - 关于我们</title>
+    <!-- 引入外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#EC4899',
+                        neutral: {
+                            100: '#F3F4F6',
+                            200: '#E5E7EB',
+                            800: '#1F2937',
+                            900: '#111827'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 font-sans text-neutral-800">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 bg-white shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2">
+                <i class="fa fa-book text-primary text-2xl"></i>
+                <span class="text-xl font-bold text-primary">Campus blog</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="font-medium text-neutral-800 hover:text-primary transition-colors py-1">home page</a>
+                <a href="articles.html" class="font-medium text-neutral-800 hover:text-primary transition-colors py-1">Article List</a>
+                <a href="about.html" class="font-medium text-primary border-b-2 border-primary py-1">About Us</a>
+                <a href="contact.html" class="font-medium text-neutral-800 hover:text-primary transition-colors py-1">contact us</a>
+            </nav>
+            
+            <button id="menuBtn" class="md:hidden text-neutral-800 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="index.html" class="py-2 font-medium text-neutral-800 hover:text-primary transition-colors">home page</a>
+                <a href="articles.html" class="py-2 font-medium text-neutral-800 hover:text-primary transition-colors">Article List</a>
+                <a href="about.html" class="py-2 font-medium text-primary">About Us</a>
+                <a href="contact.html" class="py-2 font-medium text-neutral-800 hover:text-primary transition-colors">contact us</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 页面标题 -->
+        <section class="bg-primary/10 py-12">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-3xl md:text-4xl font-bold text-neutral-800 mb-3">About Us</h1>
+                <p class="text-gray-600 max-w-2xl mx-auto">Learn about the story, mission and team of the campus blog</p>
+            </div>
+        </section>
+        
+        <!-- 关于内容 -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold mb-6">The Story of Us</h2>
+                        <p class="text-gray-600 mb-4">The campus blog was born in 2025 and was founded by a group of passionate college students. We discovered that there were many wonderful stories and valuable experiences on campus, but there was a lack of a centralized platform for people to communicate and share.</p>
+                        <p class="text-gray-600 mb-4">Therefore, we decided to establish this platform, allowing every student to share their learning experiences, life insights, club activities and practical stories here, helping more students have a better university life.</p>
+                        <p class="text-gray-600"></p>
+                    </div>
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/team1/600/400" alt="our team" class="rounded-xl shadow-lg w-full h-auto">
+                        <img src="https://picsum.photos/seed/team2/300/200" alt="campus activity" class="absolute -bottom-6 -left-6 w-2/5 rounded-lg shadow-lg border-4 border-white hidden md:block">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 我们的使命 -->
+        <section class="py-16 bg-neutral-100">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">Our mission and vision</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm text-center transform transition-transform hover:-translate-y-1 duration-300">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-comments text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">improve communication</h3>
+                        <p class="text-gray-600">Build an open and friendly communication platform so that students can freely share and exchange their ideas.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm text-center transform transition-transform hover:-translate-y-1 duration-300">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-lightbulb-o text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Share knowledge</h3>
+                        <p class="text-gray-600">Encourage the sharing of learning experiences, life skills and practical insights, allowing knowledge and experience to flow freely.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm text-center transform transition-transform hover:-translate-y-1 duration-300">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-users text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Connect the campus</h3>
+                        <p class="text-gray-600">Break the boundaries between departments and grades, connect everyone on campus, and build a closer campus community.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 团队成员 -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-4">our team</h2>
+                <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Composed of a group of passionate college students, they are dedicated to creating the best campus communication platform.</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- 团队成员1 -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden text-center group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://picsum.photos/seed/member1/300/300" alt="team members" class="w-full h-64 object-cover object-center transition-transform duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-primary/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
+                                <a href="#" class="text-white hover:text-neutral-100"><i class="fa fa-weibo"></i></a>
+                                <a href="#" class="text-white hover:text-neutral-100"><i class="fa fa-wechat"></i></a>
+                                <a href="#" class="text-white hover:text-neutral-100"><i class="fa fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1"> Xiaoming Lin</h3>
+                            <p class="text-primary text-sm mb-3">originator / front-end development</p>
+                            <p class="text-gray-600 text-sm">A junior student majoring in computer science, passionate about programming and design, responsible for the front-end development of websites.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 团队成员2 -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden text-center group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://picsum.photos/seed/member2/300/300" alt="团队成员" class="w-full h-64 object-cover object-center transition-transform duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-primary/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
+                                <a href="#" class="text-white hover:text-neutral-100"><i class="fa fa-weibo"></i></a>
+                                <a href="#" class="text-white hover:text-neutral-100"><i class="fa fa-wechat"></i></a>
+                                <a href="#" class="text-white hover:text-neutral-100"><i class="fa fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1"> Yucheng Zhang</h3>
+                            <p class="text-primary text-sm mb-3">Content Director</p>
+                            <p class="text-gray-600 text-sm">A sophomore majoring in Chinese, passionate about writing and editing, responsible for content planning and management of the platform.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 团队成员3 -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden text-center group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://picsum.photos/seed/member3/300/300" alt="团队成员" class="w-full h-64 object-cover object-center transition-transform duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-primary/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
+                                <a href="#" class="text-white hover:text-neutral-100"><i class="fa fa-weibo"></i></a>
+                                <a href="#" class="text-white hover:text-neutral-100"><i class="fa fa-wechat"></i></a>
+                                <a href="#" class="text-white hover:text-neutral-100"><i class="fa fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1"> Dali Wang</h3>
+                            <p class="text-primary text-sm mb-3">Back-end development</p>
+                            <p class="text-gray-600 text-sm">A junior student majoring in software engineering, responsible for the backend architecture and database design of the website.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 团队成员4 -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden text-center group">
+                        <div class="relative overflow-hidden">
+                            <img src="https://picsum.photos/seed/member4/300/300" alt="团队成员" class="w-full h-64 object-cover object-center transition-transform duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-primary/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
+                                <a href="#" class="text-white hover:text-neutral-100"><i class="fa fa-weibo"></i></a>
+                                <a href="#" class="text-white hover:text-neutral-100"><i class="fa fa-wechat"></i></a>
+                                <a href="#" class="text-white hover:text-neutral-100"><i class="fa fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg mb-1"> Siyuan Chen</h3>
+                            <p class="text-primary text-sm mb-3">operation and promotion</p>
+                            <p class="text-gray-600 text-sm">A sophomore majoring in marketing, responsible for platform operation and promotion.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 加入我们 -->
+        <section class="py-16 bg-primary text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">jion us</h2>
+                <p class="max-w-2xl mx-auto mb-8 opacity-90">We are looking for like-minded classmates to join our team and work together to create a better campus blog.</p>
+                <a href="contact.html" class="inline-block bg-white text-primary font-medium px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all">
+                    contact us <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-neutral-800 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-book text-xl"></i>
+                        <span class="text-xl font-bold">Campus Blog</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">The online communication platform for students, where they share every little detail of their campus life.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-weibo"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-wechat"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">quick link</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">home page</a></li>
+                        <li><a href="articles.html" class="text-gray-400 hover:text-white transition-colors">List of articles</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">contact us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Article Classification</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">study notes</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">club activity</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Campus Delicacies</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">social practice</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">contact us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">BIUH</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">2465870353@qq.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">+86 13545367290</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-6 text-center text-gray-500 text-sm">
+                <p>&copy; </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 滚动时导航栏样式变化
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'shadow');
+                header.classList.remove('py-3', 'shadow-sm');
+            } else {
+                header.classList.add('py-3', 'shadow-sm');
+                header.classList.remove('py-2', 'shadow');
+            }
+        });
+    </script>
+</body>
+</html>
